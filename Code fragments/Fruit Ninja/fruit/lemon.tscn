@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bb4v8h54l0j5x"]
+
+[ext_resource type="Shader" uid="uid://tb64ee6l2fsf" path="res://test_assets/Fruit_ninja.gdshader" id="1_opk76"]
+[ext_resource type="Texture2D" uid="uid://bdjgx5dwk8mly" path="res://test_assets/fruit/lemon.png" id="2_opk76"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yku1m"]
+shader = ExtResource("1_opk76")
+shader_parameter/A = Vector2(0, 0)
+shader_parameter/B = Vector2(-1.14, 0.5)
+shader_parameter/bottom = true
+
+[node name="Fruit" type="RigidBody2D" groups=["fruits"]]
+collision_layer = 7
+collision_mask = 0
+mass = 0.1
+gravity_scale = 0.5
+inertia = 0.1
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_yku1m")
+texture = ExtResource("2_opk76")
+
+[node name="Collision" type="CollisionPolygon2D" parent="."]
+modulate = Color(1, 1, 1, 0.717647)
+polygon = PackedVector2Array(-29, -32, -2, -42, 30, -39, 45, -26, 61, -23, 61, -13, 52, -3, 46, 14, 25, 32, -1, 42, -32, 38, -62, 25, -50, -11)
+
+[node name="Center" type="Marker2D" parent="."]

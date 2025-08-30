@@ -1,0 +1,215 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsoxd8qhpqyws"]
+
+[ext_resource type="Script" uid="uid://dydnn8rlwlyit" path="res://Scenes/MainMenu/MainMenu.gd" id="1_rq3h6"]
+[ext_resource type="Texture2D" uid="uid://dmvqr148i31fj" path="res://Assets/Back.png" id="2_6s1ru"]
+
+[node name="Main" type="Node"]
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rq3h6")
+
+[node name="StartMenu" type="Control" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Menu/StartMenu"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -50.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/StartMenu/HBoxContainer"]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="Menu/StartMenu/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Play"
+
+[node name="Settings" type="Button" parent="Menu/StartMenu/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+
+[node name="Quit" type="Button" parent="Menu/StartMenu/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Quit
+"
+
+[node name="SettingsMenu" type="Control" parent="Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="Menu/SettingsMenu"]
+layout_mode = 2
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+current_tab = 0
+
+[node name="Sound" type="MarginContainer" parent="Menu/SettingsMenu/TabContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/SettingsMenu/TabContainer/Sound"]
+layout_mode = 2
+
+[node name="MasterVolume" type="Label" parent="Menu/SettingsMenu/TabContainer/Sound/VBoxContainer"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="Menu/SettingsMenu/TabContainer/Sound/VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+min_value = -50.0
+max_value = 20.0
+
+[node name="SFXVolume" type="Label" parent="Menu/SettingsMenu/TabContainer/Sound/VBoxContainer"]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="Menu/SettingsMenu/TabContainer/Sound/VBoxContainer"]
+layout_mode = 2
+min_value = -50.0
+max_value = 20.0
+
+[node name="Controls" type="MarginContainer" parent="Menu/SettingsMenu/TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/SettingsMenu/TabContainer/Controls"]
+layout_mode = 2
+
+[node name="MouseSensitivity" type="Label" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer"]
+layout_mode = 2
+text = "Mouse sensitivity"
+
+[node name="MouseSensitivitySlider" type="HSlider" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 0.5
+
+[node name="InputMap" type="GridContainer" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 5
+columns = 4
+
+[node name="Label" type="Label" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+text = "Forward"
+
+[node name="Forward" type="LineEdit" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+alignment = 1
+editable = false
+
+[node name="Label2" type="Label" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+text = "Back"
+
+[node name="Back" type="LineEdit" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+alignment = 1
+editable = false
+
+[node name="Label3" type="Label" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+text = "Left"
+
+[node name="Left" type="LineEdit" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+alignment = 1
+editable = false
+
+[node name="Label4" type="Label" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+text = "Right"
+
+[node name="Right" type="LineEdit" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+alignment = 1
+editable = false
+
+[node name="Label5" type="Label" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+text = "Sprint"
+
+[node name="Sprint" type="LineEdit" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+alignment = 1
+editable = false
+
+[node name="Label6" type="Label" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+text = "Crouch"
+
+[node name="Crouch" type="LineEdit" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/InputMap"]
+layout_mode = 2
+alignment = 1
+editable = false
+
+[node name="SplitContainer" type="SplitContainer" parent="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Menu/SettingsMenu"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -23.0
+offset_bottom = 24.0
+grow_horizontal = 0
+size_flags_vertical = 0
+flat = true
+expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="Menu/SettingsMenu/Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6s1ru")
+
+[connection signal="pressed" from="Menu/StartMenu/HBoxContainer/VBoxContainer/Play" to="Menu" method="_on_play_pressed"]
+[connection signal="pressed" from="Menu/StartMenu/HBoxContainer/VBoxContainer/Settings" to="Menu" method="_on_settings_pressed"]
+[connection signal="pressed" from="Menu/StartMenu/HBoxContainer/VBoxContainer/Quit" to="Menu" method="_on_quit_pressed"]
+[connection signal="value_changed" from="Menu/SettingsMenu/TabContainer/Sound/VBoxContainer/MasterVolumeSlider" to="Menu" method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="Menu/SettingsMenu/TabContainer/Sound/VBoxContainer/SFXVolumeSlider" to="Menu" method="_on_sfx_volume_slider_value_changed"]
+[connection signal="value_changed" from="Menu/SettingsMenu/TabContainer/Controls/VBoxContainer/MouseSensitivitySlider" to="Menu" method="_on_mouse_sensitivity_slider_value_changed"]
+[connection signal="pressed" from="Menu/SettingsMenu/Back" to="Menu" method="back_to_main"]
